@@ -1,0 +1,56 @@
+[
+  {
+    "fold": 1,
+    "fit_indices": [
+      0,
+      2915
+    ],
+    "predict_indices": [
+      2915,
+      3886
+    ],
+    "prediction_examples": 971,
+    "fixed_TCN_epochs": 16,
+    "seed": 42,
+    "base_seed": 846,
+    "scalers_fit_on": "prefix only",
+    "normalization": "fold-specific input and target scaling; outputs returned to original training-normalized target units",
+    "backbone_checkpoint_policy": "closed-form prefix fit is not retained; exact retraining code and parameters are retained to limit storage"
+  },
+  {
+    "fold": 2,
+    "fit_indices": [
+      0,
+      3886
+    ],
+    "predict_indices": [
+      3886,
+      4858
+    ],
+    "prediction_examples": 972,
+    "fixed_TCN_epochs": 16,
+    "seed": 42,
+    "base_seed": 846,
+    "scalers_fit_on": "prefix only",
+    "normalization": "fold-specific input and target scaling; outputs returned to original training-normalized target units",
+    "backbone_checkpoint_policy": "closed-form prefix fit is not retained; exact retraining code and parameters are retained to limit storage"
+  },
+  {
+    "fold": 3,
+    "fit_indices": [
+      0,
+      4858
+    ],
+    "predict_indices": [
+      4858,
+      5830
+    ],
+    "prediction_examples": 972,
+    "fixed_TCN_epochs": 16,
+    "seed": 42,
+    "base_seed": 846,
+    "scalers_fit_on": "prefix only",
+    "normalization": "fold-specific input and target scaling; outputs returned to original training-normalized target units",
+    "backbone_checkpoint_policy": "closed-form prefix fit is not retained; exact retraining code and parameters are retained to limit storage"
+  }
+]

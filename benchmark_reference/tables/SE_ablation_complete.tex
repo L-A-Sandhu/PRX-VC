@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Ablation results on SE. Bold values identify the best metric within this comparison.}
+\label{tab:c5_SE_ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+PRX-Net & 757.40 & 565.23 & 2.08 & 0.98 & 2.83 & 2.11 \\
+DCRC + exponential gate & 709.00 & 531.08 & 1.96 & 0.98 & 2.65 & 1.98 \\
+\textbf{PRX-VC} & \textbf{700.10} & \textbf{525.61} & \textbf{1.94} & \textbf{0.99} & \textbf{2.62} & \textbf{1.96} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

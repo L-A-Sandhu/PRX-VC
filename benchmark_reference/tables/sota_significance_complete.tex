@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Holm-adjusted two-sided Wilcoxon p-values across 18 paired dataset-horizon units for PRX-VC and the SOTA models. Bold values fall below 0.05.}
+\label{tab:c5_sota_significance}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Compared model & $p_{\rm RMSE}$ & $p_{\rm MAE}$ & $p_{\rm MAPE}$ & $p_{R^2}$ & $p_{\rm NRMSE}$ & $p_{\rm NMAE}$ \\
+\midrule
+LSTM \cite{hochreiter1997lstm} & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+PRX-Net & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+PatchTST \cite{Nie2023PatchTST} & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{8.39\times10^{-4}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+TCN \cite{bai2018tcn} & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+edRVFL \cite{shi2021edrvfl} & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+iTransformer \cite{Liu2024iTransformer} & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) & \(\boldsymbol{4.58\times10^{-5}}\) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

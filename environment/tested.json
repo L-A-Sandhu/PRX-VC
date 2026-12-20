@@ -1,0 +1,16 @@
+{
+  "python": "3.12.2",
+  "platform": "Linux-6.14.0-37-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "torch": "2.5.1+cu121",
+    "matplotlib": "3.10.0"
+  },
+  "inference": "three-region checkpoint run",
+  "training_check": "one epoch of VCMG fitting on TEN",
+  "tests": "five functional tests",
+  "cpu_check": "Three-region reproduction in a separate folder and Python venv with system-site-packages",
+  "dependency_check": "pip install --no-index -r requirements.txt in the verification venv"
+}

@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "regions": {
+    "TEN": {
+      "max_forecast_difference_MW": 0.003091253605816746,
+      "metrics": {
+        "RMSE": 481.79461431844544,
+        "MAE": 359.7287713418714,
+        "MAPE_percent": 1.9355675506907182,
+        "R2": 0.9854321897041431,
+        "NRMSE_percent": 2.653596392182072,
+        "NMAE_percent": 1.9812902457351809
+      }
+    },
+    "CENT": {
+      "max_forecast_difference_MW": 0.004241379858285654,
+      "metrics": {
+        "RMSE": 917.4378938627297,
+        "MAE": 617.2636288652717,
+        "MAPE_percent": 1.844285031029884,
+        "R2": 0.9780162651398124,
+        "NRMSE_percent": 2.9382112563176235,
+        "NMAE_percent": 1.9768650876315013
+      }
+    },
+    "SE": {
+      "max_forecast_difference_MW": 0.004166526887274813,
+      "metrics": {
+        "RMSE": 700.1046505504593,
+        "MAE": 525.6094176835514,
+        "MAPE_percent": 1.9382380965899306,
+        "R2": 0.9852068089062234,
+        "NRMSE_percent": 2.6152223982197844,
+        "NMAE_percent": 1.9634000727755627
+      }
+    }
+  },
+  "comparison_implementation": "PRX-VC inferred from checkpoints; benchmark scores and reference forecasts supplied separately.",
+  "statistics": "Two-sided Wilcoxon; Holm within metric; 18 regional-horizon pairs"
+}

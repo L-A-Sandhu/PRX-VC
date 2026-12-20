@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Ablation results on CENT. Bold values identify the best metric within this comparison.}
+\label{tab:c5_CENT_ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+PRX-Net & 947.85 & 636.87 & 1.89 & 0.9765 & 3.04 & 2.04 \\
+DCRC + exponential gate & 923.26 & 622.38 & 1.86 & 0.9777 & 2.96 & 1.99 \\
+\textbf{PRX-VC} & \textbf{917.44} & \textbf{617.26} & \textbf{1.84} & \textbf{0.9780} & \textbf{2.94} & \textbf{1.98} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

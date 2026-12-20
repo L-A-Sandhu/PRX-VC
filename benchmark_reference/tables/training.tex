@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Training budgets and recorded stopping points. Every stage uses early stopping with patience ten. Selected epochs identify the fitted models used for evaluation.}
+\label{tab:c5_training}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrr}
+\toprule
+Stage & Region & Maximum epochs & Selected epoch & Epochs run \\
+\midrule
+DCRC & TEN & 60 & 18 & 28 \\
+DCRC & CENT & 60 & 9 & 19 \\
+DCRC & SE & 60 & 16 & 26 \\
+Context pretraining & TEN & 500 & 129 & 139 \\
+Context pretraining & CENT & 500 & 120 & 130 \\
+Context pretraining & SE & 500 & 189 & 199 \\
+VCMG task fitting & TEN & 500 & 2 & 12 \\
+VCMG task fitting & CENT & 500 & 21 & 31 \\
+VCMG task fitting & SE & 500 & 8 & 18 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

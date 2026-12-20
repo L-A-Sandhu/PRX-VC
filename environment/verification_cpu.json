@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "regions": {
+    "TEN": {
+      "device": "cpu",
+      "max_forecast_difference_MW": 1.255711377125408,
+      "metrics": {
+        "RMSE": 481.7890949801379,
+        "MAE": 359.72781247848314,
+        "MAPE_percent": 1.9355692343932756,
+        "R2": 0.9854325234738055,
+        "NRMSE_percent": 2.65356599313695,
+        "NMAE_percent": 1.9812849645710666
+      }
+    },
+    "CENT": {
+      "device": "cpu",
+      "max_forecast_difference_MW": 0.4290827100194292,
+      "metrics": {
+        "RMSE": 917.440009843211,
+        "MAE": 617.2642969760736,
+        "MAPE_percent": 1.84428739572313,
+        "R2": 0.9780161637330407,
+        "NRMSE_percent": 2.938218033013583,
+        "NMAE_percent": 1.976867227341112
+      }
+    },
+    "SE": {
+      "device": "cpu",
+      "max_forecast_difference_MW": 1.2924575317811104,
+      "metrics": {
+        "RMSE": 700.1148316723137,
+        "MAE": 525.6186520101495,
+        "MAPE_percent": 1.9382713359123356,
+        "R2": 0.985206378649472,
+        "NRMSE_percent": 2.6152604295310917,
+        "NMAE_percent": 1.963434567358241
+      }
+    }
+  },
+  "comparison_implementation": "PRX-VC inferred from checkpoints; benchmark scores and reference forecasts supplied separately.",
+  "statistics": "Two-sided Wilcoxon; Holm within metric; 18 regional-horizon pairs"
+}

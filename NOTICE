@@ -1,0 +1,4 @@
+PRX-VC research implementation.
+The prototype-routed backbone and regional plotting routines derive from the accompanying PRX-Net research implementation by the same research group.
+The model combines prototype routing, dilated causal residual correction, and variational context-modulated gating.
+Public data sources are EIA Open Data and NREL NSRDB. Preserve source acknowledgements when using the data.

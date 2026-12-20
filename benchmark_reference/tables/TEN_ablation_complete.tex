@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Ablation results on TEN. Bold values identify the best metric within this comparison.}
+\label{tab:c5_TEN_ablation}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+PRX-Net & 517.21 & 384.57 & 2.07 & 0.98 & 2.85 & 2.12 \\
+DCRC + exponential gate & 490.35 & 365.67 & 1.97 & 0.98 & 2.70 & 2.01 \\
+\textbf{PRX-VC} & \textbf{481.79} & \textbf{359.73} & \textbf{1.94} & \textbf{0.99} & \textbf{2.65} & \textbf{1.98} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

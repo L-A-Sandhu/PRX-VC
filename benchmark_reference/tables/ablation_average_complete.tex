@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Arithmetic mean of the three regional test metrics for the ablation comparison.}
+\label{tab:c5_ablation_average_complete}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+PRX-Net & 740.82 & 528.89 & 2.02 & 0.981 & 2.90 & 2.09 \\
+DCRC + exponential gate & 707.54 & 506.38 & 1.93 & 0.982 & 2.77 & 2.00 \\
+\textbf{PRX-VC} & \textbf{699.78} & \textbf{500.87} & \textbf{1.91} & \textbf{0.983} & \textbf{2.74} & \textbf{1.97} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

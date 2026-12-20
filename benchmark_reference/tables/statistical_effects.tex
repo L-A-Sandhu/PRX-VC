@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Mean paired differences over the 18 dataset-horizon units. Positive values favor PRX-VC. Percentage-metric differences use percentage points.}
+\label{tab:c5_statistical_effects}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Compared model & $\Delta$RMSE & $\Delta$MAE & $\Delta$MAPE & $\Delta R^2$ & $\Delta$NRMSE & $\Delta$NMAE \\
+\midrule
+LSTM \cite{hochreiter1997lstm} & 433.69 & 364.10 & 1.37 & 0.03 & 1.79 & 1.49 \\
+PRX-Net & 37.35 & 28.03 & 0.11 & \(2.10\times10^{-3}\) & 0.15 & 0.12 \\
+PatchTST \cite{Nie2023PatchTST} & 122.11 & 77.67 & 0.30 & \(8.00\times10^{-3}\) & 0.52 & 0.34 \\
+TCN \cite{bai2018tcn} & 641.76 & 518.27 & 1.81 & 0.05 & 2.43 & 1.96 \\
+edRVFL \cite{shi2021edrvfl} & 135.09 & 98.19 & 0.39 & \(8.60\times10^{-3}\) & 0.58 & 0.42 \\
+iTransformer \cite{Liu2024iTransformer} & 62.34 & 54.22 & 0.18 & \(3.30\times10^{-3}\) & 0.27 & 0.23 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

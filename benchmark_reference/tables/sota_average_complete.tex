@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\caption{Arithmetic mean of the three regional test metrics for the SOTA comparison.}
+\label{tab:c5_sota_average_complete}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+iTransformer \cite{Liu2024iTransformer} & 759.72 & 555.09 & 2.09 & 0.980 & 3.00 & 2.20 \\
+PatchTST \cite{Nie2023PatchTST} & 838.89 & 578.54 & 2.21 & 0.975 & 3.33 & 2.31 \\
+edRVFL \cite{shi2021edrvfl} & 850.65 & 599.05 & 2.29 & 0.974 & 3.38 & 2.40 \\
+LSTM \cite{hochreiter1997lstm} & 1115.81 & 864.97 & 3.27 & 0.956 & 4.45 & 3.46 \\
+TCN \cite{bai2018tcn} & 1380.00 & 1019.14 & 3.72 & 0.935 & 5.31 & 3.94 \\
+PRX-Net & 740.82 & 528.89 & 2.02 & 0.981 & 2.90 & 2.09 \\
+\textbf{PRX-VC} & \textbf{699.78} & \textbf{500.87} & \textbf{1.91} & \textbf{0.983} & \textbf{2.74} & \textbf{1.97} \\
+
+\midrule
+Best competitor & PRX-Net & PRX-Net & PRX-Net & PRX-Net & PRX-Net & PRX-Net \\
+\midrule
+\% improvement & 5.54 & 5.30 & 5.50 & 0.21 & 5.81 & 5.55 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

@@ -1,0 +1,28 @@
+\begin{table}[!htbp]
+\centering
+\caption{SOTA results on CENT. Bold values identify the best metric within this comparison.}
+\label{tab:c5_CENT_sota}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (MW) & MAE (MW) & MAPE (\%) & $R^2$ & NRMSE (\%) & NMAE (\%) \\
+\midrule
+iTransformer \cite{Liu2024iTransformer} & 958.72 & 669.59 & 1.97 & 0.976 & 3.07 & 2.14 \\
+PatchTST \cite{Nie2023PatchTST} & 1029.68 & 673.31 & 1.98 & 0.972 & 3.30 & 2.16 \\
+edRVFL \cite{shi2021edrvfl} & 1015.57 & 679.20 & 2.01 & 0.973 & 3.25 & 2.18 \\
+LSTM \cite{hochreiter1997lstm} & 1199.38 & 916.10 & 2.73 & 0.962 & 3.84 & 2.93 \\
+TCN \cite{bai2018tcn} & 1756.68 & 1272.26 & 3.72 & 0.919 & 5.63 & 4.07 \\
+PRX-Net & 947.85 & 636.87 & 1.89 & 0.977 & 3.04 & 2.04 \\
+\textbf{PRX-VC} & \textbf{917.44} & \textbf{617.26} & \textbf{1.84} & \textbf{0.978} & \textbf{2.94} & \textbf{1.98} \\
+
+\midrule
+Best competitor & PRX-Net & PRX-Net & PRX-Net & PRX-Net & PRX-Net & PRX-Net \\
+\midrule
+\% improvement & 3.21 & 3.08 & 2.60 & 0.15 & 3.21 & 3.08 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

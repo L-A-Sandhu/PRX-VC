@@ -1,0 +1,58 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{unicode-math}
+\setmathfont{TeX Gyre Termes Math}
+\usetikzlibrary{arrows.meta,calc,positioning,backgrounds,fit}
+\definecolor{ink}{HTML}{30485B}
+\definecolor{blue}{HTML}{D8E7FA}
+\definecolor{teal}{HTML}{C9ECDD}
+\definecolor{amber}{HTML}{F8E8CE}
+\definecolor{purple}{HTML}{F7DCCB}
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{tikzpicture}[font=\normalsize,text=ink,
+box/.style={draw=ink!65,line width=.6pt,rounded corners=2pt,text width=43mm,align=center,minimum height=13mm,inner sep=4pt},
+base/.style={box,draw=blue!45!black,top color=blue,bottom color=white},
+temporal/.style={box,draw=teal!45!black,top color=teal,bottom color=white},
+context/.style={box,draw=purple!45!black,top color=purple,bottom color=white},
+control/.style={box,top color=amber,bottom color=white},
+arr/.style={-{Latex[length=2.2mm,width=1.6mm]},draw=ink,line width=.8pt,rounded corners=2pt},
+delay/.style={arr,dashed,draw=orange!65!black},
+label/.style={font=\small,fill=white,inner sep=2pt,align=center}]
+\node[base,text width=98mm] (in) at (5.6,0) {\textbf{Observed historical input}\\Load, weather, and calendar\quad $\mathbf X_t\in\mathbb R^{96\times11}$};
+\node[base] (desc) at (0,-2.7) {\textbf{Descriptor construction}\\Training-fitted normalization};
+\node[base] (seq) at (5.6,-2.7) {\textbf{Ordered sequence}\\96 observed historical hours};
+\node[context] (hist) at (11.2,-2.7) {\textbf{Historical context}\\123 physical descriptors\\4 cyclic calendar features};
+\node[base] (route) at (0,-4.6) {\textbf{Prototype-routed edRVFL}\\Global + three local experts\\Prototype-weighted forecasts};
+\node[temporal] (conv) at (5.6,-4.6) {\textbf{Dilated causal residual}\\\textbf{correction}\\5 blocks, 48 channels\\$k=3,\ d=1,2,4,8,16$};
+\node[context] (enc) at (11.2,-4.6) {\textbf{Variational encoding}\\Posterior mean and log variance\\8 latent coordinates};
+\node[base] (b) at (0,-6.7) {\textbf{Backbone forecast}\\$b_{t,h}$};
+\node[base] (r) at (5.6,-6.7) {\textbf{Signed residual readout}\\Direction $\times$ magnitude\\Six residuals $r_{t,h}$};
+\node[context] (mu) at (11.2,-6.7) {\textbf{Context and horizon}\\Latent mean + calendar\\Horizon embedding};
+\node[base] (mem) at (0,-9.1) {\textbf{Matured error memory}\\Backbone and candidate errors\\$\ell^0_{t,h}=\beta(E^B-E^C)$};
+\node[context] (gate) at (5.6,-9.1) {\textbf{Variational context-}\\\textbf{modulated gating}\\$\delta_{t,h}=2\tanh(g_\theta)$\\$\gamma_{t,h}=\operatorname{sigmoid}(\ell^0_{t,h}+\delta_{t,h})$};
+\node[context] (train) at (11.2,-9.1) {\textbf{Context reconstruction}\\Decoder during training\\Reconstruction + KL penalties};
+\node[base,text width=98mm,minimum height=17mm] (out) at (5.6,-11.7) {\textbf{Final deterministic six-hour forecast}\\$\widehat y_{t,h}=b_{t,h}+\gamma_{t,h}\,1.25\,r_{t,h}$\\Training-scale prediction mapped back to MW};
+\draw[arr] (in.south) -- ++(0,-.5) -| (desc.north);
+\draw[arr] (in.south) -- (seq.north);
+\draw[arr] (in.south) -- ++(0,-.5) -| (hist.north);
+\draw[arr] (desc) -- (route);\draw[arr] (route) -- (b);
+\draw[arr] (seq) -- (conv);\draw[arr] (conv) -- (r);
+\draw[arr] (hist) -- (enc);\draw[arr] (enc) -- (mu);
+\draw[arr] (r.south) -- (gate.north) node[label,midway]{Residual estimate};
+\draw[arr] (mu.south) -- ++(0,-.45) -| ($(gate.north)+(1.5,0)$);
+\draw[arr] (mem.east) -- (gate.west);
+\draw[arr] (gate.south) -- (out.north) node[label,midway]{Gated correction};
+\draw[arr] (b.west) -- ++(-.75,0) |- (out.west) node[label,pos=.78]{Backbone forecast};
+\draw[delay] (b.south) -- (mem.north);
+\draw[delay] (r.west) -- ++(-.6,0) |- ($(mem.north)+(.65,.4)$) -- ($(mem.north)+(.65,0)$);
+\node[label,text=orange!65!black] at (0,-8) {Update after targets mature};
+\draw[arr,dotted,draw=purple!60!black] (enc.east) -- ++(.65,0) |- (train.east);
+\node[font=\small] at (0,-13.1) {\textcolor{blue}{\rule{4mm}{2mm}}\quad PRX-Net components};
+\node[font=\small,align=center,text width=48mm] at (5.6,-13.1) {\textcolor{teal}{\rule{4mm}{2mm}}\quad Dilated causal residual correction};
+\node[font=\small,align=center,text width=48mm] at (11.2,-13.1) {\textcolor{purple}{\rule{4mm}{2mm}}\quad Variational context-modulated gating};
+\node[font=\small,align=center,text width=155mm] at (5.6,-14.3) {\textbf{Training}\quad Backbone fit $\rightarrow$ residual fit $\rightarrow$ context pretraining $\rightarrow$ gate fine fitting.\\\textbf{Inference}\quad Fixed model weights, latent mean, and causal updates from completed forecasts only.};
+\end{tikzpicture}
+\end{document}
