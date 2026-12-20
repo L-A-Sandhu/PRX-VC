@@ -25,12 +25,11 @@ def ensure_artifacts(root=ROOT):
         for asset in info["assets"]:
             path=temporary/asset["name"]
             url="https://github.com/"+info["repository"]+"/releases/download/"+info["tag"]+"/"+asset["name"]
-            try:
-                urllib.request.urlretrieve(url,path)
-            except Exception:
-                if not shutil.which("gh"):
-                    raise
+            if shutil.which("gh"):
                 subprocess.run(["gh","release","download",info["tag"],"--repo",info["repository"],"--pattern",asset["name"],"--dir",str(temporary)],check=True)
+            else:
+                with urllib.request.urlopen(url,timeout=30) as source,path.open("wb") as output:
+                    shutil.copyfileobj(source,output)
             if path.stat().st_size!=asset["bytes"] or sha256(path)!=asset["sha256"]:
                 raise ValueError("Release archive checksum mismatch")
             with tarfile.open(path,"r:gz") as archive:
