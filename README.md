@@ -94,6 +94,8 @@ python train.py --region TEN --stage gate --output training_runs/gate
 | outputs/Results_Final/predictions/ | Fresh PRX-VC and DCRC forecasts, targets and gate weights |
 | outputs/Results_Final/verification.json | Numerical verification report |
 
+For private-repository downloads, install GitHub CLI and authenticate with `gh auth login`.
+
 Large data and checkpoint files are distributed in the [v1.0.0 release](https://github.com/L-A-Sandhu/PRX-VC/releases/tag/v1.0.0). The repository manifest records every artifact size and SHA-256 digest. The entry points restore the artifacts automatically.
 
 ## Checks
